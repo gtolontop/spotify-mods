@@ -26,7 +26,7 @@ Le raccourci Spotify du bureau et du menu Démarrer passe par `scripts/Launch.ps
 
 Ces lancements désactivent les mises à jour automatiques de Spotify avec ses options `--update-endpoint-override` et `--disable-update-restarts`. Le pack garde sa version compatible jusqu'à une mise à jour vérifiée du dépôt.
 
-Spotify réécrit sa clé de démarrage Windows sans ces options. `scripts/BlockUpdates.ps1` interdit donc l'écriture dans `%LOCALAPPDATA%\Spotify\Update` (ACL de refus, aucun binaire modifié) ; il est appelé à l'installation et à chaque lancement géré, avec `SetLauncher.ps1`. Pour lever le blocage : `icacls "%LOCALAPPDATA%\Spotify\Update" /remove:d %USERNAME%`.
+Spotify réécrit sa clé de démarrage Windows sans ces options et supprime un dossier `Update` verrouillé. `scripts/BlockUpdates.ps1` occupe donc `%LOCALAPPDATA%\Spotify\Update` avec un fichier en lecture seule protégé par une ACL de refus : Spotify ne peut plus y préparer de mise à jour. Aucun binaire n'est modifié. Le script est appelé à l'installation et à chaque lancement géré, avec `SetLauncher.ps1`. Pour lever le blocage : `icacls "%LOCALAPPDATA%\Spotify\Update" /remove:d %USERNAME%`, retirer l'attribut lecture seule, puis supprimer le fichier.
 
 L'installateur est téléchargé depuis une archive tierce ; son empreinte SHA-256 et sa signature Spotify AB sont vérifiées avant extraction. Aucun exécutable n'est modifié par un patch.
 
