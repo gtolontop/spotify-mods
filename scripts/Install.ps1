@@ -134,6 +134,7 @@ try {
     $entrypoint = (Join-Path $repoRoot 'scripts\AutoApply.ps1').Replace("'", "''")
     [IO.File]::WriteAllText($autoApplyPath, "& '$entrypoint'`r`n", [Text.UTF8Encoding]::new($false))
     & (Join-Path $PSScriptRoot 'SetLauncher.ps1')
+    & (Join-Path $PSScriptRoot 'BlockUpdates.ps1')
     Write-Host "Pack $($manifest.packVersion) installed. Backup: $snapshotRoot"
 } catch {
     if ($snapshotRoot) { Write-Host "Previous files are saved in $snapshotRoot" }

@@ -54,6 +54,9 @@ try {
     if (Test-SpotifyReapplyRequired -InstalledVersion $spotifyVersion -BackupVersion $backupVersion -HasOriginalArchive $hasOriginalArchive -HasInjection $hasInjection) {
         $needsInstall = $true
     }
+    # Spotify rewrites its Run key on each launch; keep it on the managed launcher.
+    & (Join-Path $PSScriptRoot 'SetLauncher.ps1')
+    & (Join-Path $PSScriptRoot 'BlockUpdates.ps1')
     if ($needsInstall) {
         $wasRunning = [bool](Get-Process Spotify -ErrorAction SilentlyContinue)
         & (Join-Path $PSScriptRoot 'Install.ps1') -NoLaunch:($NoLaunch -or !$wasRunning)
